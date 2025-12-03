@@ -1,0 +1,142 @@
+<div class="container py-4">
+  <h1 class="mb-4 text-center">Cadastro de Pessoas</h1>
+
+  <div *ngIf="message" class="alert" [ngClass]="{
+      'alert-success': messageType === 'success',
+      'alert-danger': messageType === 'danger'
+    }">
+    {{ message }}
+  </div>
+
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Pesquisa e Ações</h5>
+      <div class="row align-items-end">
+        <div class="col-md-4">
+          <label class="form-label">Pesquisar Pessoa por ID</label>
+          <div class="input-group">
+<input
+  type="number"
+  class="form-control"
+  [(ngModel)]="searchId"
+  [ngModelOptions]="{ standalone: true }"
+  name="searchId"
+  placeholder="ID da Pessoa">
+            <button type="button" class="btn btn-secondary" (click)="onSearch()">
+              Pesquisar
+            </button>
+          </div>
+        </div>
+        <div class="col-md-8 mt-3 mt-md-0">
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="button" class="btn btn-primary"
+              [disabled]="!isEditDeleteEnabled"
+              (click)="onUpdate()">
+              Alterar
+            </button>
+
+            <button type="button" class="btn btn-danger"
+              [disabled]="!isEditDeleteEnabled"
+              (click)="onDelete()">
+              Excluir
+            </button>
+
+            <button type="button" class="btn btn-info text-white"
+              [disabled]="!isEditDeleteEnabled"
+              (click)="onIdealWeight()">
+              Peso Ideal
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- BLOCO PRINCIPAL DE CADASTRO/EDIÇÃO (Reactive Form) -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title">{{ isEditDeleteEnabled ? 'Detalhes da Pessoa' : 'Nova Pessoa' }}</h5>
+      <form [formGroup]="personForm">
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Nome</label>
+            <input type="text" class="form-control" formControlName="name">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Data Nasc.</label>
+            <input type="date" class="form-control" formControlName="birth_date">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">CPF</label>
+            <input type="text" class="form-control" formControlName="cpf" placeholder="000.000.000-00">
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-3">
+            <label class="form-label">Sexo</label>
+            <select class="form-select" formControlName="gender">
+              <option value="M">Masculino</option>
+              <option value="F">Feminino</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Altura (m)</label>
+            <input type="number" step="0.01" class="form-control" formControlName="height">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Peso (kg)</label>
+            <input type="number" step="0.1" class="form-control" formControlName="weight">
+          </div>
+          <div class="col-md-3">
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+          <button type="button" class="btn btn-success" (click)="onInclude()">
+            Incluir Nova Pessoa
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header">
+      Pessoas Cadastradas
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Data Nasc.</th>
+            <th>CPF</th>
+            <th>Sexo</th>
+            <th>Altura</th>
+            <th>Peso</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let p of persons">
+            <td>{{ p.id }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.birth_date }}</td>
+            <td>{{ p.cpf }}</td>
+            <td>{{ p.gender }}</td>
+            <td>{{ p.height }}</td>
+            <td>{{ p.weight }}</td>
+          </tr>
+          <tr *ngIf="persons.length === 0">
+            <td colspan="7" class="text-center py-3">Nenhuma pessoa cadastrada.</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
